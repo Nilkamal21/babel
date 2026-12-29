@@ -1529,12 +1529,21 @@ class NumberPattern:
 
         # Render scientific notation.
         if self.exp_prec:
-            number = ''.join([
-                self._quantize_value(value, locale, frac_prec, group_separator, numbering_system=numbering_system),
-                get_exponential_symbol(locale, numbering_system=numbering_system),
-                exp_sign,  # type: ignore  # exp_sign is always defined here
-                self._format_int(str(exp), self.exp_prec[0], self.exp_prec[1], locale, numbering_system=numbering_system),  # type: ignore  # exp is always defined here
-            ])  # fmt: skip
+            if value.is_infinite() or value.is_nan():
+                number = self._quantize_value(
+                    value,
+                    locale,
+                    frac_prec,
+                    group_separator,
+                    numbering_system=numbering_system,
+                )
+            else:
+                number = ''.join([
+                    self._quantize_value(value, locale, frac_prec, group_separator, numbering_system=numbering_system),
+                    get_exponential_symbol(locale, numbering_system=numbering_system),
+                    exp_sign,  # type: ignore  # exp_sign is always defined here
+                    self._format_int(str(exp), self.exp_prec[0], self.exp_prec[1], locale, numbering_system=numbering_system),  # type: ignore  # exp is always defined here
+                ])  # fmt: skip
 
         # Is it a significant digits pattern?
         elif '@' in self.pattern:

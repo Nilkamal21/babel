@@ -483,6 +483,14 @@ def test_format_scientific():
     assert numbers.format_scientific(0.2, locale="ar_EG", numbering_system="default") == '2أس\u061c-1'
 
 
+def test_format_scientific_non_finite():
+    from decimal import Decimal
+    
+    assert numbers.format_scientific(Decimal('Infinity'), locale='en_US') == '∞'
+    assert numbers.format_scientific(Decimal('-Infinity'), locale='en_US') == '-∞'
+    assert numbers.format_scientific(Decimal('NaN'), locale='en_US') == 'NaN'
+
+
 def test_default_scientific_format():
     """Check the scientific format method auto-correct the rendering pattern
     in case of a missing fractional part.
